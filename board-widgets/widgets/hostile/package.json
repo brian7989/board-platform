@@ -1,0 +1,8 @@
+{
+  "name": "widget-hostile",
+  "version": "0.1.0",
+  "private": true,
+  "dependencies": {
+    "penpal": "^8.0.1"
+  }
+}
