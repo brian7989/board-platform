@@ -9,7 +9,7 @@ export default defineConfig({
     {
       command: "npm run build && npm run preview",
       cwd: "../board-widgets",
-      url: "http://localhost:5174/fleet-panel/index.html",
+      url: "http://localhost:5174/robots-table/index.html",
       reuseExistingServer: !process.env.CI,
     },
   ],

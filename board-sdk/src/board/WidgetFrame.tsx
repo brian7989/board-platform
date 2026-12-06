@@ -5,7 +5,7 @@ import { checkedActions } from "./actions.js";
 import { changedSlices } from "./connection/changedSlices.js";
 import { connectWidget } from "./connection/connectWidget.js";
 
-type Props = { src: string; title: string; data: BoardData | undefined; actions: Actions; height: number };
+type Props = { src: string; title: string; data: BoardData | undefined; actions: Actions; height: number | string };
 
 /** A sandboxed widget. It starts from `getSnapshot()`; afterwards only changed slices are pushed. */
 export function WidgetFrame({ src, title, data, actions, height }: Props) {
@@ -54,7 +54,7 @@ export function WidgetFrame({ src, title, data, actions, height }: Props) {
         title={title}
         sandbox="allow-scripts"
         hidden={failed}
-        style={{ width: "100%", height, border: 0 }}
+        style={{ display: "block", width: "100%", height, border: 0 }}
       />
     </>
   );

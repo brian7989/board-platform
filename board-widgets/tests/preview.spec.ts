@@ -7,12 +7,17 @@ export function typeCheck() {
   void actions.jobs.cancel(42);
 }
 
-test("fleet-panel preview lists the robots and shows the loading state", async ({ page }) => {
+test("robots-table preview lists the robots and shows the loading state", async ({ page }) => {
   await page.goto("/_preview/index.html");
   const widget = page.frameLocator("iframe");
   await expect(widget.getByRole("list", { name: "Robots" }).getByRole("listitem")).toHaveCount(5);
   await page.getByLabel("State").selectOption("loading");
-  await expect(widget.getByText("Loading fleet…")).toBeVisible();
+  await expect(widget.getByText("Loading robots…")).toBeVisible();
+});
+
+test("jobs-table preview shows the new job form", async ({ page }) => {
+  await page.goto("/_preview/index.html?widget=jobs-table");
+  await expect(page.frameLocator("iframe").getByRole("button", { name: "Create job" })).toBeVisible();
 });
 
 test("floor-3d preview shows the robot picker", async ({ page }) => {

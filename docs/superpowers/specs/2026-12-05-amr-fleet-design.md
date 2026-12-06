@@ -59,6 +59,11 @@ Date: 2026-12-05. Status: approved in conversation, awaiting spec review.
 10. **Build process:** no separate written plan. Work is delegated to Sonnet subagents per area
    (simulation, SDK sides, server transport, board-web, each widget), reviewed and tested by the
    main session.
+11. **One-page board (2026-12-06).** The board fills the window and never scrolls: a 3 × 5 CSS
+    grid, and each `layout.json` entry gives `columns` and `rows` to span instead of `height` and
+    `wide`. `WidgetFrame`'s `height` accepts any CSS height (SDK 0.3.1). Widgets fill their frame and
+    scroll inside it. `fleet-panel` is split into `jobs-table` and `robots-table`; `fleet-stats`,
+    `battery-monitor` and `activity-feed` are added; widgets use Mantine with a shared `theme.ts`.
 
 ## Goal
 

@@ -3,7 +3,7 @@ import { BatteryList } from "./robots/BatteryList";
 
 export function Widget() {
   return (
-    <Paper h="100%" mih={360} p="sm" radius={0}>
+    <Paper h="100%" p="sm" radius={0}>
       <BatteryList />
     </Paper>
   );

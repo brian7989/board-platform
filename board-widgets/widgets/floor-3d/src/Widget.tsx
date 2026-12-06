@@ -5,7 +5,7 @@ import { FloorScene } from "./scene/FloorScene";
 
 export function Widget() {
   return (
-    <Box pos="relative" w="100%" h="100%" mih={480}>
+    <Box pos="relative" w="100%" h="100%">
       <FloorScene />
       <RobotCard />
       <Legend />

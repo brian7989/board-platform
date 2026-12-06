@@ -4,6 +4,7 @@ import { Canvas } from "@react-three/fiber";
 import { useBoardData } from "@your-org/board-sdk/widget";
 import { Floor } from "../floor/Floor";
 import { Robots } from "../robots/Robots";
+import { FitCamera } from "./FitCamera";
 
 export function FloorScene() {
   const size = useBoardData((data) => data.floor.size);
@@ -21,7 +22,7 @@ export function FloorScene() {
       shadows="soft"
       dpr={[1, 2]}
       fallback={<Text size="sm" c="dimmed" p="md">3D view needs WebGL.</Text>}
-      camera={{ position: [0, reach * 0.9, reach * 0.8], fov: 45 }}
+      camera={{ fov: 40 }}
     >
       <color attach="background" args={["#f4f5f7"]} />
       <hemisphereLight args={["#ffffff", "#c9ced6", 0.9]} />
@@ -38,6 +39,7 @@ export function FloorScene() {
         shadow-camera-far={reach * 4}
         shadow-bias={-0.0005}
       />
+      <FitCamera width={size.width} depth={size.depth} />
       <OrbitControls target={[0, 0, 0]} maxPolarAngle={Math.PI / 2.1} />
       <Floor />
       <Robots />

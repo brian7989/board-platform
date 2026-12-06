@@ -10,8 +10,8 @@ type State = (typeof states)[number];
 const speeds = [0, 1, 4] as const;
 
 // /_preview/index.html?widget=<folder name>
-const requested = new URLSearchParams(location.search).get("widget") ?? "fleet-panel";
-const name = /^[a-z0-9-]+$/.test(requested) ? requested : "fleet-panel";
+const requested = new URLSearchParams(location.search).get("widget") ?? "robots-table";
+const name = /^[a-z0-9-]+$/.test(requested) ? requested : "robots-table";
 const src = `../${name}/index.html`;
 
 function FleetFrame({ fleet, state }: { fleet: Fleet; state: State }) {

@@ -8,7 +8,7 @@ test("a hostile widget is contained", async ({ page }) => {
   page.on("pageerror", (e) => crashes.push(e));
   await page.route("**/layout.json", (route) =>
     route.fulfill({
-      json: [{ id: "h", title: "Hostile", src: `${widgets}/_hostile/index.html`, height: 300 }],
+      json: [{ id: "h", title: "Hostile", src: `${widgets}/_hostile/index.html` }],
     }),
   );
   await page.goto(url);
@@ -26,8 +26,8 @@ test("a widget that never connects shows as unavailable", async ({ page }) => {
   await page.route("**/layout.json", (route) =>
     route.fulfill({
       json: [
-        { id: "x", title: "Broken", src: "about:blank", height: 200 },
-        { id: "fleet", title: "Fleet", src: `${widgets}/fleet-panel/index.html`, height: 480 },
+        { id: "x", title: "Broken", src: "about:blank" },
+        { id: "robots", title: "Robots", src: `${widgets}/robots-table/index.html` },
       ],
     }),
   );
@@ -36,6 +36,6 @@ test("a widget that never connects shows as unavailable", async ({ page }) => {
     timeout: 8000,
   });
   await expect(
-    page.frameLocator('iframe[title="Fleet"]').getByRole("list", { name: "Robots" }).getByRole("listitem"),
+    page.frameLocator('iframe[title="Robots"]').getByRole("list", { name: "Robots" }).getByRole("listitem"),
   ).toHaveCount(5);
 });

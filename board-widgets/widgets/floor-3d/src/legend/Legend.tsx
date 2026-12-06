@@ -19,7 +19,7 @@ function Entry({ color, label }: { color: string; label: string }) {
 
 export function Legend() {
   return (
-    <Paper pos="absolute" bottom={8} left={8} p="xs" shadow="sm" withBorder aria-label="Legend">
+    <Paper pos="absolute" bottom={8} right={8} p="xs" shadow="sm" withBorder aria-label="Legend">
       <Group gap="md" align="flex-start" wrap="nowrap">
         <Stack gap={2}>
           <Text size="xs" c="dimmed" fw={600}>

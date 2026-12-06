@@ -1,7 +1,8 @@
 [
-  { "id": "stats", "title": "Fleet stats", "src": "http://localhost:5174/fleet-stats/index.html", "height": 200, "wide": true },
-  { "id": "floor", "title": "Floor", "src": "http://localhost:5174/floor-3d/index.html", "height": 480, "wide": true },
-  { "id": "fleet", "title": "Fleet", "src": "http://localhost:5174/fleet-panel/index.html", "height": 480, "wide": true },
-  { "id": "batteries", "title": "Batteries", "src": "http://localhost:5174/battery-monitor/index.html", "height": 360 },
-  { "id": "activity", "title": "Activity", "src": "http://localhost:5174/activity-feed/index.html", "height": 360 }
+  { "id": "stats", "title": "Fleet stats", "src": "http://localhost:5174/fleet-stats/index.html", "columns": 3, "rows": 1 },
+  { "id": "floor", "title": "Floor", "src": "http://localhost:5174/floor-3d/index.html", "columns": 2, "rows": 2 },
+  { "id": "activity", "title": "Activity", "src": "http://localhost:5174/activity-feed/index.html", "rows": 2 },
+  { "id": "jobs", "title": "Jobs", "src": "http://localhost:5174/jobs-table/index.html", "rows": 2 },
+  { "id": "robots", "title": "Robots", "src": "http://localhost:5174/robots-table/index.html", "rows": 2 },
+  { "id": "batteries", "title": "Batteries", "src": "http://localhost:5174/battery-monitor/index.html", "rows": 2 }
 ]
