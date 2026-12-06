@@ -6,15 +6,23 @@ Shares a workspace with board-sdk (see `../package.json`) and builds from the SD
     npm run dev        # http://localhost:5173
     npm run build && npm run preview
     npm run typecheck
+    npm run test:unit  # Vitest, src/**/*.test.ts
     npm test           # needs ../board-widgets installed; first time: npx playwright install chromium
 
 Widgets come from the board-widgets repo: run `npm run dev` there too, in a second terminal.
 `public/layout.json` chooses which widget each card loads (board-server must run on :5175).
 
 ## How the board gets its data
-`src/fleet.ts` creates the page's one `BoardSource` with `createFleet(url)` from the `fleet-graphql` package
-(`../fleet-graphql`, the GraphQL adapter for board-server). Every `WidgetFrame` gets it as `source={fleet}`.
-To use another backend, write another adapter that returns a `BoardSource` and change one import.
+`src/fleet/` is the GraphQL adapter for board-server (schema: `../board-server/src/schema.graphql`).
+`fleet/index.ts` creates the page's one `BoardSource`; every `WidgetFrame` gets it as `source={fleet}`.
+- `documents.ts`: the queries, subscription and mutations
+- `toBoardData.ts`, `toBoardError.ts`: GraphQL answers and errors → the board's types
+- `actions.ts`: widget actions as mutations
+- `client.ts`: the graphql-ws connection (one socket, reconnects forever)
+- `createFleet.ts`: subscribe, load a snapshot, apply each change; reloads after a reconnect
+- `generated/`: made by `npm run codegen`, committed, never edited
+
+To use another backend, replace the files in `fleet/` so that `fleet/index.ts` still exports a `BoardSource`.
 The server address comes from `VITE_FLEET_URL` (default `ws://localhost:5175/graphql`).
 
 ## Demo

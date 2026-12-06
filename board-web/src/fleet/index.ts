@@ -1,4 +1,4 @@
-import { createFleet } from "fleet-graphql";
+import { createFleet } from "./createFleet";
 
 // The page's one connection to the backend. The demo settings in the page URL
 // (?seed=…&demand=…&speed=…) are passed on, so each page can have its own simulated fleet.

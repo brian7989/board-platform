@@ -10,7 +10,7 @@ To add an action: add it to `Actions` in `contract/index.ts` and its schema in
 The type check fails until all exist.
 
 The SDK has no backend client. A backend adapter gives the board a `BoardSource` (`/board`):
-`getSnapshot`, `subscribe`, `actions`. See `fleet-graphql` for the GraphQL one.
+`getSnapshot`, `subscribe`, `actions`. See `board-web/src/fleet` for the GraphQL one.
 
     backend ──▶ adapter ──▶ BoardSource ──▶ <WidgetFrame source={…}> ══ postMessage ══▶ widget
                                               (diffs, forwards patches; validates actions)  (mountWidget)
