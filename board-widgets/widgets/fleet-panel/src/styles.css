@@ -1,5 +1,1 @@
-body { margin: 12px; font-family: system-ui, sans-serif; }
-
-.fleet-panel { display: flex; gap: 24px; align-items: flex-start; }
-.fleet-panel > section { flex: 1; }
-[role="alert"] { color: #b91c1c; }
+html, body, #root { height: 100%; margin: 0; }

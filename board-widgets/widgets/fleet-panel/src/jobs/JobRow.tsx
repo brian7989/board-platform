@@ -1,4 +1,6 @@
+import { Badge, Button, Table, Text } from "@mantine/core";
 import { actions, useBoardAction, useBoardData } from "@your-org/board-sdk/widget";
+import { jobStatusColors } from "./jobColors";
 import { isActive, jobStatusLabels } from "./jobLabels";
 
 export function JobRow({ jobId }: { jobId: string }) {
@@ -9,13 +11,22 @@ export function JobRow({ jobId }: { jobId: string }) {
   if (!job) return null;
 
   return (
-    <li aria-label={`Job ${job.id}`}>
-      {jobStatusLabels[job.status]}, requested by {requestor?.name ?? "unknown"}
-      {robot && <>, robot {robot.name}</>}{" "}
-      {isActive(job.status) && (
-        <button disabled={cancel.pending} onClick={() => cancel.run(jobId)}>Cancel</button>
-      )}
-      {cancel.error && <p role="alert">{cancel.error}</p>}
-    </li>
+    <Table.Tr role="listitem" aria-label={`Job ${job.id}`}>
+      <Table.Td>
+        <Badge size="sm" variant="light" color={jobStatusColors[job.status]}>
+          {jobStatusLabels[job.status]}
+        </Badge>
+      </Table.Td>
+      <Table.Td>{requestor?.name ?? "unknown"}</Table.Td>
+      <Table.Td>{robot?.name ?? "–"}</Table.Td>
+      <Table.Td>
+        {isActive(job.status) && (
+          <Button size="compact-xs" variant="default" disabled={cancel.pending} onClick={() => cancel.run(jobId)}>
+            Cancel
+          </Button>
+        )}
+        {cancel.error && <Text role="alert" size="xs" c="red">{cancel.error}</Text>}
+      </Table.Td>
+    </Table.Tr>
   );
 }
