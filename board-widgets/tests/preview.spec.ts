@@ -1,20 +1,21 @@
 import { expect, test } from "@playwright/test";
-import type { Actions } from "@your-org/board-sdk/contract";
+import { actions } from "@your-org/board-sdk/widget";
 
 // Type check only (never runs): the id must be a string.
-export function typeCheck(a: Actions) {
+export function typeCheck() {
   // @ts-expect-error number is not allowed
-  void a.items.complete(42);
+  void actions.jobs.cancel(42);
 }
 
-test("preview shows sample data and each state", async ({ page }) => {
+test("fleet-panel preview lists the robots and shows the loading state", async ({ page }) => {
   await page.goto("/_preview/index.html");
   const widget = page.frameLocator("iframe");
-  await expect(widget.getByRole("heading")).toHaveText("3 of 3 items left");
-  await widget.getByRole("button", { name: "Complete Invite team" }).click();
-  await expect(widget.getByRole("heading")).toHaveText("2 of 3 items left");
+  await expect(widget.getByRole("list", { name: "Robots" }).getByRole("listitem")).toHaveCount(5);
   await page.getByLabel("State").selectOption("loading");
-  await expect(widget.getByText("Loading items…")).toBeVisible();
-  await page.getByLabel("State").selectOption("empty");
-  await expect(widget.getByText("No incomplete items.")).toBeVisible();
+  await expect(widget.getByText("Loading fleet…")).toBeVisible();
+});
+
+test("floor-3d preview shows the robot picker", async ({ page }) => {
+  await page.goto("/_preview/index.html?widget=floor-3d");
+  await expect(page.frameLocator("iframe").getByLabel("Robot")).toBeVisible();
 });
