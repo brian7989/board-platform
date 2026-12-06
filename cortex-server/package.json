@@ -6,6 +6,10 @@
     "./trpc": {
       "source": "./src/api/routers/index.ts",
       "types": "./src/api/routers/index.ts"
+    },
+    "./browser": {
+      "source": "./src/browser.ts",
+      "types": "./src/browser.ts"
     }
   },
   "scripts": {

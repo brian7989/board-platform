@@ -15,6 +15,8 @@ const CORTEX_TO_TRPC_CODE: Record<CortexErrorCode, TRPC_ERROR_CODE_KEY> = {
 };
 
 const t = initTRPC.context<Context>().create({
+  // The same router also runs in the browser for the GitHub Pages demo (see browser.ts).
+  allowOutsideOfServer: true,
   errorFormatter({ shape, error }) {
     if (error.code === "INTERNAL_SERVER_ERROR") {
       console.error("unexpected error in tRPC procedure", error.cause ?? error);
