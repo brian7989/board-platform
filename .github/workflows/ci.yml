@@ -22,7 +22,7 @@ jobs:
         run: npm --workspace=overmind-widget-sdk pack --pack-destination overmind-widgets/vendor
 
       - name: Install widget dependencies
-        run: npm --prefix overmind-widgets install
+        run: rm -f overmind-widgets/package-lock.json && npm --prefix overmind-widgets install
 
       - name: Lint and format check
         run: npm run check

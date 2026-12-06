@@ -36,6 +36,7 @@ jobs:
 
       - name: Install and build widgets
         run: |
+          rm -f overmind-widgets/package-lock.json
           npm --prefix overmind-widgets install
           npm --prefix overmind-widgets run build
           rm -rf overmind-widgets/dist/_hostile
