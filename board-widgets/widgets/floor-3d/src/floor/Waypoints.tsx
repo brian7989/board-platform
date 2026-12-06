@@ -1,6 +1,7 @@
 import { useBoardData } from "@your-org/board-sdk/widget";
 import { useMemo } from "react";
 import { toScene } from "../lib/coords";
+import { StationLabel } from "./StationLabel";
 import { waypointColors } from "./waypointColors";
 
 export function Waypoints() {
@@ -14,10 +15,13 @@ export function Waypoints() {
       {list.map((waypoint) => {
         const radius = waypoint.kind === "junction" ? 0.2 : 0.4;
         return (
-          <mesh key={waypoint.id} position={toScene(waypoint.position, size)}>
-            <cylinderGeometry args={[radius, radius, 0.1, 24]} />
-            <meshStandardMaterial color={waypointColors[waypoint.kind]} />
-          </mesh>
+          <group key={waypoint.id} position={toScene(waypoint.position, size)}>
+            <mesh receiveShadow>
+              <cylinderGeometry args={[radius, radius, 0.1, 24]} />
+              <meshStandardMaterial color={waypointColors[waypoint.kind]} />
+            </mesh>
+            {waypoint.kind === "station" && <StationLabel text={waypoint.name} />}
+          </group>
         );
       })}
     </>
