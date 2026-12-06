@@ -2,6 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 
 const url = "/?seed=1&demand=off";
 const panel = (page: Page) => page.frameLocator('iframe[title="Fleet"]');
+const widget = (page: Page, title: string) => page.frameLocator(`iframe[title="${title}"]`);
 const floor = (page: Page) => page.frameLocator('iframe[title="Floor"]');
 
 test("both widgets load and the panel lists 5 robots", async ({ page }) => {
@@ -58,5 +59,22 @@ test("a section can be removed", async ({ page }) => {
   await expect(section).toBeVisible();
   await section.getByRole("button", { name: "Remove" }).click();
   await expect(section).toHaveCount(0);
-  await expect(page.getByRole("region", { name: "Fleet" })).toBeVisible();
+  await expect(page.getByRole("region", { name: "Fleet", exact: true })).toBeVisible();
+});
+
+test("every widget loads", async ({ page }) => {
+  await page.goto(url);
+  await expect(widget(page, "Fleet stats").getByLabel("Robots active")).toBeVisible();
+  await expect(floor(page).getByLabel("Robot")).toBeVisible();
+  await expect(panel(page).getByRole("list", { name: "Robots" }).getByRole("listitem")).toHaveCount(5);
+  await expect(widget(page, "Batteries").getByRole("list", { name: "Batteries" }).getByRole("listitem")).toHaveCount(5);
+  await expect(widget(page, "Activity").getByRole("list", { name: "Activity" })).toContainText("Connected");
+});
+
+test("activity shows a paused robot", async ({ page }) => {
+  await page.goto(url);
+  const activity = widget(page, "Activity").getByRole("list", { name: "Activity" });
+  await expect(activity).toContainText("Connected");
+  await panel(page).getByRole("list", { name: "Robots" }).getByRole("listitem").first().getByRole("button", { name: "Pause" }).click();
+  await expect(activity).toContainText("paused");
 });

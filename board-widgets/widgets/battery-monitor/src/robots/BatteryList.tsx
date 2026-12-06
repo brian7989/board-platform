@@ -1,4 +1,4 @@
-import { Badge, Group, Stack, Text, Title } from "@mantine/core";
+import { Badge, Group, Stack, Text } from "@mantine/core";
 import { useBoardData } from "@your-org/board-sdk/widget";
 import { useMemo } from "react";
 import { LOW_BATTERY } from "./batteryColors";
@@ -22,8 +22,8 @@ export function BatteryList() {
 
   return (
     <Stack gap="sm">
-      <Group justify="space-between">
-        <Title order={5}>Batteries</Title>
+      {/* The board card already shows the title; the badge sums up the state. */}
+      <Group justify="flex-end">
         {lowCount > 0 ? (
           <Badge color="red">{lowCount} low</Badge>
         ) : (

@@ -19,3 +19,18 @@ test("floor-3d preview shows the robot picker", async ({ page }) => {
   await page.goto("/_preview/index.html?widget=floor-3d");
   await expect(page.frameLocator("iframe").getByLabel("Robot")).toBeVisible();
 });
+
+test("fleet-stats preview shows the active robots", async ({ page }) => {
+  await page.goto("/_preview/index.html?widget=fleet-stats");
+  await expect(page.frameLocator("iframe").getByLabel("Robots active")).toBeVisible();
+});
+
+test("battery-monitor preview lists the batteries", async ({ page }) => {
+  await page.goto("/_preview/index.html?widget=battery-monitor");
+  await expect(page.frameLocator("iframe").getByRole("list", { name: "Batteries" }).getByRole("listitem")).toHaveCount(5);
+});
+
+test("activity-feed preview shows the connected line", async ({ page }) => {
+  await page.goto("/_preview/index.html?widget=activity-feed");
+  await expect(page.frameLocator("iframe").getByRole("list", { name: "Activity" })).toContainText("Connected");
+});
