@@ -1,5 +1,5 @@
 import { connect, WindowMessenger, type Connection } from "penpal";
-import type { BoardApi, WidgetApi } from "../../contract/index.js";
+import type { BoardApi, WidgetApi } from "../contract/index.js";
 
 /**
  * Connects to the widget inside `frame`, exposing `board` to it. Rejects after 5 seconds.

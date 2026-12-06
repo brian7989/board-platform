@@ -1,5 +1,5 @@
 import type { Actions } from "../../contract/index.js";
-import { checked, type Checked } from "../../board/connection/checked.js";
+import { checked, type Checked } from "../../board/checked.js";
 import { schemas } from "../../schemas/index.js";
 
 export const robots = (get: () => Actions): Checked<Actions["robots"]> => ({

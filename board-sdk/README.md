@@ -9,7 +9,11 @@ To add an action: add it to `Actions` in `contract/index.ts` and its schema in
 `domains/<domain>/schemas.ts`, then one line each in `domains/<domain>/widget.ts` and `board.ts`.
 The type check fails until all exist.
 
-The SDK has no backend client: the board app adapts its own backend to BoardData + Actions; see board-web/src/fleet.
+The SDK has no backend client. A backend adapter gives the board a `BoardSource` (`/board`):
+`getSnapshot`, `subscribe`, `actions`. See `fleet-graphql` for the GraphQL one.
+
+    backend ──▶ adapter ──▶ BoardSource ──▶ <WidgetFrame source={…}> ══ postMessage ══▶ widget
+                                              (diffs, forwards patches; validates actions)  (mountWidget)
 
 Patches (`BoardPatch`) carry only the items that changed: each collection is
 `{ set?, removed? }` keyed by id, and unchanged items keep their object reference. Use

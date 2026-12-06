@@ -1,0 +1,22 @@
+{
+  "name": "fleet-graphql",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./src/index.ts" },
+  "scripts": {
+    "codegen": "graphql-codegen",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@your-org/board-sdk": "*",
+    "graphql": "^17.1.0",
+    "graphql-ws": "^6.4.3"
+  },
+  "devDependencies": {
+    "@graphql-codegen/cli": "^8.0.0",
+    "@graphql-codegen/client-preset": "^7.0.1",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
-import { BoardError } from "../../contract/index.js";
+import { BoardError } from "../contract/index.js";
 import { checked } from "./checked.js";
 
 const schema = z.tuple([z.string().min(1)]);

@@ -3,6 +3,7 @@
   "workspaces": [
     "board-sdk",
     "board-server",
-    "board-web"
+    "board-web",
+    "fleet-graphql"
   ]
 }

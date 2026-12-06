@@ -12,19 +12,6 @@ export type GraphqlClient = {
   onConnected(callback: () => void): void;
 };
 
-/** The server's address, with the demo settings from this page's URL (?seed=…&demand=…&speed=…). */
-export function fleetUrl(): string {
-  const incoming = new URLSearchParams(window.location.search);
-  const params = new URLSearchParams();
-  for (const key of ["seed", "demand", "speed"]) {
-    const value = incoming.get(key);
-    if (value !== null) params.set(key, value);
-  }
-  const base = import.meta.env.VITE_FLEET_URL ?? "ws://localhost:5175/graphql";
-  const query = params.toString();
-  return query ? `${base}?${query}` : base;
-}
-
 export function createGraphqlClient(url: string): GraphqlClient {
   const socket = createClient({
     url,

@@ -1,6 +1,6 @@
 import { useStore } from "zustand";
-import type { BoardData } from "../../contract/index.js";
-import { dataStore } from "../connection/store.js";
+import type { BoardData } from "../contract/index.js";
+import { dataStore } from "./store.js";
 
 /**
  * Reads from the board's data; `undefined` until the first snapshot arrives.

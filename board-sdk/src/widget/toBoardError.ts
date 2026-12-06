@@ -1,5 +1,5 @@
 import { PenpalError } from "penpal";
-import { BoardError, genericMessages, type BoardErrorCode } from "../../contract/index.js";
+import { BoardError, genericMessages, type BoardErrorCode } from "../contract/index.js";
 
 const codes: readonly string[] = ["NOT_FOUND", "INVALID", "CONFLICT", "UNAVAILABLE", "FAILED"] satisfies BoardErrorCode[];
 

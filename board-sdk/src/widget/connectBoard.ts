@@ -1,5 +1,5 @@
 import { connect, WindowMessenger, type RemoteProxy } from "penpal";
-import { BoardError, genericMessages, type BoardApi, type BoardPatch } from "../../contract/index.js";
+import { BoardError, genericMessages, type BoardApi, type BoardPatch } from "../contract/index.js";
 import { applyBoardPatch, hasSnapshot, setSnapshot } from "./store.js";
 
 let board: Promise<RemoteProxy<BoardApi>> | undefined;

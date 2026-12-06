@@ -1,5 +1,5 @@
 import { CallOptions, type RemoteProxy } from "penpal";
-import type { BoardApi } from "../../contract/index.js";
+import type { BoardApi } from "../contract/index.js";
 import { getBoard } from "./connectBoard.js";
 import { toBoardError } from "./toBoardError.js";
 

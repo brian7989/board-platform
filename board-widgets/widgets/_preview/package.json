@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "dependencies": {
-    "@your-org/board-sdk": "file:../../vendor/your-org-board-sdk-1.0.1.tgz",
+    "@your-org/board-sdk": "file:../../vendor/your-org-board-sdk-1.1.0.tgz",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   }

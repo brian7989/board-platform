@@ -1,13 +1,13 @@
 import type { CodegenConfig } from "@graphql-codegen/cli";
 
 // Generates typed documents from the server's schema. Run `npm run codegen` after changing
-// either the schema or src/fleet/documents.ts; the output is committed.
+// either the schema or src/documents.ts; the output is committed.
 const config: CodegenConfig = {
   schema: "../board-server/src/schema.graphql",
-  documents: "src/fleet/**/*.ts",
+  documents: "src/**/*.ts",
   ignoreNoDocuments: true,
   generates: {
-    "src/fleet/gql/": {
+    "src/gql/": {
       preset: "client",
       presetConfig: { fragmentMasking: false },
       // Enums become plain string unions ("IDLE" | "MOVING" ...), not TypeScript enums.

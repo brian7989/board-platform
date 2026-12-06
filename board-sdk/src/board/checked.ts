@@ -1,5 +1,5 @@
 import type { z } from "zod";
-import { BoardError, genericMessages, type BoardErrorCode } from "../../contract/index.js";
+import { BoardError, genericMessages, type BoardErrorCode } from "../contract/index.js";
 
 /** The checked form of an action group: same names and results, arguments arrive as `unknown`. */
 export type Checked<T> = {

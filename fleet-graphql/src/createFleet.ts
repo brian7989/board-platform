@@ -1,13 +1,13 @@
 import { applyPatch, type BoardData } from "@your-org/board-sdk/contract";
+import type { BoardSource } from "@your-org/board-sdk/board";
 import { createActions } from "./actions";
-import { createGraphqlClient, fleetUrl } from "./client";
+import { createGraphqlClient } from "./client";
 import { FleetChanged, Snapshot } from "./documents";
 import { toBoardData, toBoardPatch } from "./toBoardData";
-import type { Fleet } from "./types";
 
-/** Connects to board-server over GraphQL. Replace this file to use your own backend. */
-export function createFleet(): Fleet {
-  const client = createGraphqlClient(fleetUrl());
+/** Connects to a fleet backend over GraphQL (graphql-ws) and presents it as a board source. */
+export function createFleet(url: string): BoardSource {
+  const client = createGraphqlClient(url);
   const listeners = new Set<() => void>();
 
   // Undefined until the first snapshot. After a reconnect the old data stays until a new snapshot replaces it.

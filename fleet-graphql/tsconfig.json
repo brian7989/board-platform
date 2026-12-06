@@ -1,0 +1,8 @@
+{
+  "compilerOptions": {
+    "target": "ES2022", "lib": ["ES2024", "DOM", "DOM.Iterable"], "module": "ESNext",
+    "moduleResolution": "Bundler", "strict": true, "jsx": "react-jsx", "noEmit": true, "skipLibCheck": true,
+    "customConditions": ["source"]
+  },
+  "include": ["src", "codegen.ts"]
+}

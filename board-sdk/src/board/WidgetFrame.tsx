@@ -1,13 +1,16 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { RemoteProxy } from "penpal";
-import { diffBoardData, isEmptyPatch, type Actions, type BoardData, type WidgetApi } from "../contract/index.js";
+import { diffBoardData, isEmptyPatch, type BoardData, type WidgetApi } from "../contract/index.js";
+import type { BoardSource } from "./BoardSource.js";
 import { checkedActions } from "./actions.js";
-import { connectWidget } from "./connection/connectWidget.js";
+import { connectWidget } from "./connectWidget.js";
 
-type Props = { src: string; title: string; data: BoardData | undefined; actions: Actions; height: number | string };
+type Props = { src: string; title: string; source: BoardSource; height: number | string };
 
 /** A sandboxed widget. It starts from `getSnapshot()`; afterwards only changed items are pushed. */
-export function WidgetFrame({ src, title, data, actions, height }: Props) {
+export function WidgetFrame({ src, title, source, height }: Props) {
+  const data = useSyncExternalStore(source.subscribe, source.getSnapshot);
+  const actions = source.actions;
   const frame = useRef<HTMLIFrameElement>(null);
   const latest = useRef({ data, actions });
   latest.current = { data, actions };

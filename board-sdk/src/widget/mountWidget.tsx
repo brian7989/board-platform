@@ -1,7 +1,7 @@
 import { StrictMode, type ComponentType } from "react";
 import { createRoot } from "react-dom/client";
 import { ErrorBoundary } from "react-error-boundary";
-import { connectBoard } from "./connection/connectBoard.js";
+import { connectBoard } from "./connectBoard.js";
 
 /** Connects to the board and renders the widget into `#root`. */
 export function mountWidget(Widget: ComponentType, { boardOrigins }: { boardOrigins: string[] }): void {

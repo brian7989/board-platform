@@ -1,5 +1,5 @@
 import type { Actions } from "../../contract/index.js";
-import { options, type Call } from "../../widget/connection/call.js";
+import { options, type Call } from "../../widget/call.js";
 
 export const robots = (call: Call): Actions["robots"] => ({
   pause: (robotId) => call((board) => board.robots.pause(robotId, options)),

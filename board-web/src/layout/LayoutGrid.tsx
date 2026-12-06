@@ -1,12 +1,11 @@
 import { Box, Button, Card, Group, Text } from "@mantine/core";
 import { WidgetFrame } from "@your-org/board-sdk/board";
-import { useFleet } from "../fleet/useFleet";
+import { fleet } from "../fleet";
 import { useLayout } from "./useLayout";
 
 /** A 3 × 5 grid that fills the space it's given, so the board never scrolls. */
 export function LayoutGrid() {
   const { entries, remove } = useLayout();
-  const { data, actions } = useFleet();
   return (
     <Box
       component="main"
@@ -32,7 +31,7 @@ export function LayoutGrid() {
             </Button>
           </Group>
           <Box flex={1} mih={0}>
-            <WidgetFrame src={entry.src} title={entry.title} data={data} actions={actions} height="100%" />
+            <WidgetFrame src={entry.src} title={entry.title} source={fleet} height="100%" />
           </Box>
         </Card>
       ))}

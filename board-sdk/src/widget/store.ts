@@ -1,5 +1,5 @@
 import { createStore } from "zustand/vanilla";
-import { applyPatch, type BoardData, type BoardPatch } from "../../contract/index.js";
+import { applyPatch, type BoardData, type BoardPatch } from "../contract/index.js";
 
 /** The widget's copy of the board's data. `undefined` until the first snapshot arrives. */
 export const dataStore = createStore<{ data: BoardData | undefined }>(() => ({ data: undefined }));

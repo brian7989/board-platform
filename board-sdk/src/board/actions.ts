@@ -1,5 +1,5 @@
 import type { Actions } from "../contract/index.js";
-import type { Checked } from "./connection/checked.js";
+import type { Checked } from "./checked.js";
 import { jobs } from "../domains/jobs/board.js";
 import { robots } from "../domains/robots/board.js";
 
