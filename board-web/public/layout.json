@@ -1,0 +1,4 @@
+[
+  { "id": "floor", "title": "Floor", "src": "http://localhost:5174/floor-3d/index.html", "height": 480, "wide": true },
+  { "id": "fleet", "title": "Fleet", "src": "http://localhost:5174/fleet-panel/index.html", "height": 480, "wide": true }
+]

@@ -1,27 +1,62 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
-test.beforeEach(async ({ page }) => {
-  await page.goto("/");
+const url = "/?seed=1&demand=off";
+const panel = (page: Page) => page.frameLocator('iframe[title="Fleet"]');
+const floor = (page: Page) => page.frameLocator('iframe[title="Floor"]');
+
+test("both widgets load and the panel lists 5 robots", async ({ page }) => {
+  await page.goto(url);
+  await expect(panel(page).getByRole("list", { name: "Robots" }).getByRole("listitem")).toHaveCount(5);
+  await expect(floor(page).getByLabel("Robot")).toBeVisible();
 });
 
-test("completing an item updates the tile", async ({ page }) => {
-  const items = page.frameLocator('iframe[title="Items"]');
-  await expect(items.getByRole("heading")).toHaveText("3 of 3 items left");
-  await items.getByRole("button", { name: "Complete Invite team" }).click();
-  await expect(items.getByRole("heading")).toHaveText("2 of 3 items left");
+test("a created job reaches Done", async ({ page }) => {
+  await page.goto(`${url}&speed=8`);
+  const form = panel(page);
+  await expect(form.getByRole("button", { name: "Create job" })).toBeVisible();
+  await form.getByLabel("From").selectOption({ index: 0 });
+  await form.getByLabel("To").selectOption({ index: 1 });
+  await form.getByRole("button", { name: "Create job" }).click();
+  const jobs = form.getByRole("list", { name: "Jobs" }).getByRole("listitem");
+  await expect(jobs).toHaveCount(1);
+  await expect(jobs.first().getByText("Done")).toBeVisible({ timeout: 30_000 });
 });
 
-test("a reloaded widget gets the data again", async ({ page }) => {
-  const items = page.frameLocator('iframe[title="Items"]');
-  await items.getByRole("button", { name: "Complete Invite team" }).click();
-  await expect(items.getByRole("heading")).toHaveText("2 of 3 items left");
-  await items.locator("body").evaluate(() => location.reload());
-  await expect(items.getByRole("heading")).toHaveText("2 of 3 items left");
-  await items.getByRole("button", { name: "Complete Write docs" }).click();
-  await expect(items.getByRole("heading")).toHaveText("1 of 3 items left");
+test("the same From and To is refused", async ({ page }) => {
+  await page.goto(url);
+  const form = panel(page);
+  await expect(form.getByRole("button", { name: "Create job" })).toBeVisible();
+  await form.getByLabel("From").selectOption({ index: 0 });
+  await form.getByLabel("To").selectOption({ index: 0 });
+  await form.getByRole("button", { name: "Create job" }).click();
+  await expect(form.getByRole("alert")).toBeVisible();
 });
 
-test("a tile can be removed", async ({ page }) => {
-  await page.getByRole("region", { name: "Items" }).getByRole("button", { name: "Remove" }).click();
-  await expect(page.locator("iframe")).toHaveCount(0);
+test("pausing the robot selected in the floor card pauses it in the panel", async ({ page }) => {
+  await page.goto(url);
+  const select = floor(page).getByLabel("Robot");
+  await expect(select).toBeVisible();
+  const name = (await select.locator("option:checked").innerText()).trim();
+  await floor(page).getByRole("button", { name: "Pause" }).click();
+  await expect(panel(page).getByRole("listitem", { name: `Robot ${name}` }).getByText("Paused")).toBeVisible();
+});
+
+test("a reloaded panel gets data again", async ({ page }) => {
+  await page.goto(url);
+  const robots = panel(page).getByRole("list", { name: "Robots" });
+  const first = robots.getByRole("listitem").first();
+  await first.getByRole("button", { name: "Pause" }).click();
+  await expect(first.getByText("Paused")).toBeVisible();
+  await panel(page).locator("body").evaluate(() => location.reload());
+  await expect(robots.getByRole("listitem")).toHaveCount(5);
+  await expect(first.getByText("Paused")).toBeVisible();
+});
+
+test("a section can be removed", async ({ page }) => {
+  await page.goto(url);
+  const section = page.getByRole("region", { name: "Floor" });
+  await expect(section).toBeVisible();
+  await section.getByRole("button", { name: "Remove" }).click();
+  await expect(section).toHaveCount(0);
+  await expect(page.getByRole("region", { name: "Fleet" })).toBeVisible();
 });

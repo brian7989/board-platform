@@ -9,7 +9,7 @@ Shares a workspace with board-sdk (see `../package.json`) and builds from the SD
     npm test           # needs ../board-widgets installed; first time: npx playwright install chromium
 
 Widgets come from the board-widgets repo: run `npm run dev` there too, in a second terminal.
-`public/tiles.json` chooses which widget URL each tile loads.
+`public/layout.json` chooses which widget each card loads (board-server must run on :5175).
 
 ## Demo
 1. Complete an item. The tile updates.

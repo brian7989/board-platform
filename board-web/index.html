@@ -3,8 +3,8 @@
 <title>Board</title>
 <style>
   body { font-family: system-ui, sans-serif; margin: 24px; }
-  main { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 16px; }
-  section { width: 340px; border: 1px solid #bbb; border-radius: 12px; padding: 12px; }
+  main { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+  section { min-width: 0; border: 1px solid #bbb; border-radius: 12px; padding: 12px; }
   section header { display: flex; justify-content: space-between; }
 </style>
 <div id="root"></div>
