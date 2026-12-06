@@ -29,7 +29,34 @@ Date: 2026-12-05. Status: approved in conversation, awaiting spec review.
    launches Chromium with `--use-angle=swiftshader --enable-unsafe-swiftshader` so WebGL works
    headless; the R3F `<Canvas>` gets a `fallback` message. The simulation's unit tests move to
    `board-server` (Vitest).
-8. **Build process:** no separate written plan. Work is delegated to Sonnet subagents per area
+8. **board-server uses plain Node + `ws`, not NestJS.** It is a stand-in for the real backend, and
+   the board depends only on the message protocol.
+9. **Domain-first folders in every package.** Domains always live in `src/domains/<domain>/`, next
+    to infrastructure folders named for their job, plus `lib/`. This replaces the per-package trees
+    below where they differ. board-sdk becomes:
+    ```
+    src/
+      domains/
+        floor/   types.ts
+        robots/  types.ts  schemas.ts  widget.ts  board.ts  fleet.ts
+        jobs/    types.ts  schemas.ts  widget.ts  board.ts  fleet.ts
+      contract/  index.ts     entry: domain types + BoardData, Actions, BoardApi, WidgetApi, BoardError
+      schemas/   index.ts     entry: { jobs, robots } from domains/*/schemas.ts
+      widget/    index.ts  actions.ts  connection/  hooks/  mountWidget.tsx
+      board/     index.ts  actions.ts  connection/  WidgetFrame.tsx
+      fleet/     index.ts  actions.ts  connection/
+    ```
+    - Each domain's `widget.ts` / `board.ts` / `fleet.ts` holds that side's one line per action;
+      each side's `actions.ts` assembles `{ jobs, robots }` from them and is typed so a missing
+      action fails the type check.
+    - `BoardError` and `BoardErrorCode` live in `src/contract/errors.ts`.
+    - board-server: `src/domains/{floor,robots,jobs}/` (fixtures, logic, rules, tests) next to
+      `simulation/`, `server/`, `fleet/`, `lib/`, `main.ts`.
+    - Widgets: `src/domains/<domain>/` next to infrastructure such as `scene/`, plus `lib/`.
+    - board-web: `src/domains/` is not needed (no domain code); it keeps `app/`, `layout/`, `fleet/`.
+    - Adding an action: the contract type and schema, the three side lines in
+      `domains/<domain>/` of board-sdk, and the rule in board-server's `domains/<domain>/actions.ts`.
+10. **Build process:** no separate written plan. Work is delegated to Sonnet subagents per area
    (simulation, SDK sides, server transport, board-web, each widget), reviewed and tested by the
    main session.
 
