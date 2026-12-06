@@ -20,7 +20,7 @@
   },
   "formatter": {
     "enabled": true,
-    "includes": ["**", "!overmind-widget-sdk/src/types.ts"],
+    "includes": ["**", "!cortex-widget-sdk/src/types.ts"],
     "indentStyle": "space",
     "indentWidth": 2,
     "lineWidth": 100,

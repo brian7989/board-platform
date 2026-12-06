@@ -1,16 +1,16 @@
 {
   "private": true,
   "workspaces": [
-    "overmind-widget-sdk",
-    "overmind-server",
-    "overmind-client"
+    "cortex-widget-sdk",
+    "cortex-server",
+    "cortex-client"
   ],
   "scripts": {
-    "dev": "concurrently -n server,client -c blue,magenta \"npm --workspace=overmind-server start\" \"npm --workspace=overmind-client run dev\"",
-    "build": "npm --workspace=overmind-widget-sdk run build && npm --workspace=overmind-client run build",
+    "dev": "concurrently -n server,client -c blue,magenta \"npm --workspace=cortex-server start\" \"npm --workspace=cortex-client run dev\"",
+    "build": "npm --workspace=cortex-widget-sdk run build && npm --workspace=cortex-client run build",
     "typecheck": "npm run --workspaces --if-present typecheck",
-    "test:unit": "npm --workspace=overmind-server test && npm --workspace=overmind-client run test:unit",
-    "test:e2e": "npm --workspace=overmind-client test",
+    "test:unit": "npm --workspace=cortex-server test && npm --workspace=cortex-client run test:unit",
+    "test:e2e": "npm --workspace=cortex-client test",
     "lint": "biome lint .",
     "format": "biome format --write .",
     "check": "biome check .",
