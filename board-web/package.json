@@ -10,6 +10,8 @@
     "test": "npm run build && playwright test"
   },
   "dependencies": {
+    "@mantine/core": "^9.9.0",
+    "@mantine/hooks": "^9.9.0",
     "@your-org/board-sdk": "*",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"

@@ -4,5 +4,5 @@
     "moduleResolution": "Bundler", "jsx": "react-jsx", "strict": true, "noEmit": true,
     "skipLibCheck": true, "types": ["vite/client"]
   },
-  "include": ["widgets/*/src", "origins.ts", "tests"]
+  "include": ["widgets/*/src", "origins.ts", "theme.ts", "tests"]
 }
