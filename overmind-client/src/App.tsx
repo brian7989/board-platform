@@ -45,7 +45,7 @@ declare global {
   }
 }
 
-const WIDGETS = "http://localhost:5174";
+const WIDGETS = import.meta.env.VITE_WIDGETS_URL ?? "http://localhost:5174";
 
 const DEFAULT_LAYOUT: readonly LayoutEntry[] = [
   { id: "stats", title: "Fleet stats", src: `${WIDGETS}/fleet-stats/index.html`, columns: 2 },

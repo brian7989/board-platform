@@ -2,6 +2,10 @@
   "name": "widget-jobs-table",
   "version": "0.1.0",
   "private": true,
+  "overmind": {
+    "title": "Jobs",
+    "rows": 3
+  },
   "dependencies": {
     "@mantine/core": "^9.9.0",
     "@mantine/hooks": "^9.9.0",
