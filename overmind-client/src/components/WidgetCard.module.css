@@ -1,0 +1,17 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.body {
+  flex: 1;
+  min-height: 0;
+}

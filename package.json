@@ -1,8 +1,23 @@
 {
   "private": true,
   "workspaces": [
-    "board-sdk",
-    "board-server",
-    "board-web"
-  ]
+    "overmind-widget-sdk",
+    "overmind-server",
+    "overmind-client"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,client -c blue,magenta \"npm --workspace=overmind-server start\" \"npm --workspace=overmind-client run dev\"",
+    "build": "npm --workspace=overmind-widget-sdk run build && npm --workspace=overmind-client run build",
+    "typecheck": "npm run --workspaces --if-present typecheck",
+    "test:unit": "npm --workspace=overmind-server test && npm --workspace=overmind-client run test:unit",
+    "test:e2e": "npm --workspace=overmind-client test",
+    "lint": "biome lint .",
+    "format": "biome format --write .",
+    "check": "biome check .",
+    "check:fix": "biome check --write ."
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.10",
+    "concurrently": "^9.2.1"
+  }
 }
