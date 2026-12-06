@@ -1,0 +1,17 @@
+{
+  "name": "widget-floor-3d",
+  "version": "0.1.0",
+  "private": true,
+  "dependencies": {
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "@your-org/board-sdk": "file:../../vendor/your-org-board-sdk-0.3.0.tgz",
+    "react": "~19.3.1",
+    "react-dom": "~19.3.1",
+    "three": "^0.187.0",
+    "zustand": "^5.1.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.187.0"
+  }
+}
