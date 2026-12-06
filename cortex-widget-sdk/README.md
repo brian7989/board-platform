@@ -1,4 +1,4 @@
-# @cortex/widget-sdk
+# @brian7989/cortex-widget-sdk
 
 Minimal SDK for building sandboxed iframe widgets against Cortex.
 
@@ -17,7 +17,7 @@ Host (cortex-client)          Widget iframe (cortex-widgets)
 ## Example widget
 
 ```tsx
-import { mountWidget, useCortexAction, useCortexData } from "@cortex/widget-sdk";
+import { mountWidget, useCortexAction, useCortexData } from "@brian7989/cortex-widget-sdk";
 
 function RobotsWidget() {
   const robots = useCortexData((d) => d.robots);

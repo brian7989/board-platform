@@ -1,4 +1,4 @@
-name: Release Widget SDK
+name: Publish Widget SDK
 
 on:
   push:
@@ -7,28 +7,25 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
+  packages: write
 
 jobs:
-  release:
+  publish:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+          registry-url: https://npm.pkg.github.com
+          scope: "@brian7989"
           cache: npm
 
       - name: Install dependencies
         run: npm ci
 
-      - name: Build and pack @cortex/widget-sdk
-        run: npm --workspace=cortex-widget-sdk pack --pack-destination dist-sdk
-
-      - name: Create GitHub Release
+      - name: Publish @brian7989/cortex-widget-sdk to GitHub Packages
         env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          VERSION=$(node -p "require('./cortex-widget-sdk/package.json').version")
-          TAG="sdk-v${VERSION}"
-          gh release create "$TAG" dist-sdk/*.tgz --title "@cortex/widget-sdk v${VERSION}" --generate-notes
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npm --workspace=cortex-widget-sdk publish

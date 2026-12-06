@@ -1,4 +1,4 @@
-import type { CortexActions, WidgetApi } from "@cortex/widget-sdk";
+import type { CortexActions, WidgetApi } from "@brian7989/cortex-widget-sdk";
 import { useQuery } from "@tanstack/react-query";
 import { TRPCClientError } from "@trpc/client";
 import { connect, type RemoteProxy, WindowMessenger } from "penpal";

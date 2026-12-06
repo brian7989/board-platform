@@ -1,5 +1,5 @@
 {
-  "name": "@cortex/widget-sdk",
+  "name": "@brian7989/cortex-widget-sdk",
   "version": "1.1.0",
   "type": "module",
   "files": [
@@ -17,8 +17,12 @@
       "default": "./dist/types.js"
     }
   },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/brian7989/cortex.git"
+  },
   "publishConfig": {
-    "access": "restricted"
+    "registry": "https://npm.pkg.github.com"
   },
   "scripts": {
     "build": "rm -rf dist && tsc",

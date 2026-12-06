@@ -1,4 +1,4 @@
-import type { NewJob } from "@cortex/widget-sdk/types";
+import type { NewJob } from "@brian7989/cortex-widget-sdk/types";
 import { z } from "zod";
 import { CortexError, genericMessages } from "../domain/errors.js";
 

@@ -1,4 +1,4 @@
-import type { Id, Robot } from "@cortex/widget-sdk/types";
+import type { Id, Robot } from "@brian7989/cortex-widget-sdk/types";
 import type { FleetRepository } from "../repositories/fleet.repository.js";
 
 export type RobotService = {

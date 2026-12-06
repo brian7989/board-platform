@@ -8,7 +8,7 @@ import type {
   Requestor,
   Robot,
   RobotStatus,
-} from "@cortex/widget-sdk/types";
+} from "@brian7989/cortex-widget-sdk/types";
 import { CortexError } from "./errors.js";
 import { createLocations, createRequestors, createRobots } from "./fixtures.js";
 

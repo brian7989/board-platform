@@ -1,4 +1,4 @@
-import type { CortexData, Id, NewJob } from "@cortex/widget-sdk/types";
+import type { CortexData, Id, NewJob } from "@brian7989/cortex-widget-sdk/types";
 import {
   cancelJob,
   createJob,

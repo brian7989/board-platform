@@ -6,7 +6,7 @@ import type {
   Robot,
   Waypoint,
   WaypointKind,
-} from "@cortex/widget-sdk/types";
+} from "@brian7989/cortex-widget-sdk/types";
 
 const COLUMNS = 4;
 const ROWS = 3;

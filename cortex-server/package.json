@@ -16,7 +16,7 @@
   "dependencies": {
     "@fastify/cors": "^11.2.0",
     "@trpc/server": "^11.36.5",
-    "@cortex/widget-sdk": "*",
+    "@brian7989/cortex-widget-sdk": "*",
     "fastify": "^5.9.1",
     "zod": "^4.6.7"
   },
