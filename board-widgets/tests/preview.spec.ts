@@ -15,6 +15,13 @@ test("robots-table preview lists the robots and shows the loading state", async 
   await expect(widget.getByText("Loading robots…")).toBeVisible();
 });
 
+test("robots-table preview pauses a robot", async ({ page }) => {
+  await page.goto("/_preview/index.html");
+  const row = page.frameLocator("iframe").getByRole("listitem", { name: "Robot AMR 2" });
+  await row.getByRole("button", { name: "Pause" }).click();
+  await expect(row).toContainText("Paused");
+});
+
 test("jobs-table preview shows the new job form", async ({ page }) => {
   await page.goto("/_preview/index.html?widget=jobs-table");
   await expect(page.frameLocator("iframe").getByRole("button", { name: "Create job" })).toBeVisible();

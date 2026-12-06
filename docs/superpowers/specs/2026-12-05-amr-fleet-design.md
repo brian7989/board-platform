@@ -70,6 +70,11 @@ Date: 2026-12-05. Status: approved in conversation, awaiting spec review.
     the contract. Positions moved out of `Robot` into a `poses` collection keyed by robot id; robot
     battery is reported in whole percent. board-server keeps item references stable, keeps at most
     200 finished jobs, and serializes each tick's patch once. From 1.0.0 the contract only grows.
+13. **GraphQL (2026-12-06).** board-server is now a GraphQL API (graphql-yoga + graphql-ws,
+    schema-first in `board-server/src/schema.graphql`, endpoint `ws://localhost:5175/graphql`, one
+    socket per page so each test fleet stays isolated). board-web adapts it to `BoardData`
+    (codegen, `src/fleet`). `@your-org/board-sdk/fleet` is removed (SDK 1.0.1); amendment 1's wire
+    protocol is superseded. The widget `_preview` uses static sample data.
 
 ## Goal
 

@@ -1,6 +1,6 @@
 {
   "name": "@your-org/board-sdk",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "type": "module",
   "files": [
     "dist"
@@ -25,11 +25,6 @@
       "source": "./src/schemas/index.ts",
       "types": "./dist/schemas/index.d.ts",
       "default": "./dist/schemas/index.js"
-    },
-    "./fleet": {
-      "source": "./src/fleet/index.ts",
-      "types": "./dist/fleet/index.d.ts",
-      "default": "./dist/fleet/index.js"
     }
   },
   "publishConfig": {

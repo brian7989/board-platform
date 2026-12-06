@@ -3,12 +3,13 @@
 - `/contract`: shared types and `BoardError` (no runtime dependencies)
 - `/widget`: `mountWidget`, `useBoardData`, `useBoardAction`, `actions` (for widgets; no zod)
 - `/board`: `<WidgetFrame>`, the sandboxed iframe for the board and the widget preview
-- `/fleet`: `connectFleet(url)`, the board's WebSocket link to board-server
 - `/schemas`: zod argument schemas for every action (board side and board-server)
 
 To add an action: add it to `Actions` in `contract/index.ts` and its schema in
-`domains/<domain>/schemas.ts`, then one line each in `domains/<domain>/widget.ts`, `board.ts` and
-`fleet.ts`. The type check fails until all exist.
+`domains/<domain>/schemas.ts`, then one line each in `domains/<domain>/widget.ts` and `board.ts`.
+The type check fails until all exist.
+
+The SDK has no backend client: the board app adapts its own backend to BoardData + Actions; see board-web/src/fleet.
 
 Patches (`BoardPatch`) carry only the items that changed: each collection is
 `{ set?, removed? }` keyed by id, and unchanged items keep their object reference. Use

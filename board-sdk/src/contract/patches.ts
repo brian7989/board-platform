@@ -1,5 +1,5 @@
 // Turning two versions of the board's data into a patch, and applying a patch.
-// Used by board-server, the fleet client, the board's WidgetFrame and the widget store alike.
+// Used by the board's WidgetFrame and the widget store alike.
 import type { Id } from "../domains/floor/types.js";
 import type { BoardData, BoardPatch, CollectionPatch } from "./index.js";
 
