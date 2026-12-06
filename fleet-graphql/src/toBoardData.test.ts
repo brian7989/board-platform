@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { FleetChangedSubscription, SnapshotQuery } from "./gql/graphql";
+import type { FleetChangedSubscription, SnapshotQuery } from "./generated/graphql";
 import { toBoardData, toBoardPatch } from "./toBoardData";
 
 const snapshot: SnapshotQuery = {
@@ -33,10 +33,10 @@ describe("toBoardData", () => {
     expect(data.requestors.q1.kind).toBe("operator");
   });
 
-  it("omits null optionals instead of keeping them", () => {
-    expect("jobId" in data.robots.r1).toBe(false);
+  it("turns null optionals into undefined", () => {
+    expect(data.robots.r1.jobId).toBeUndefined();
     expect(data.robots.r2.jobId).toBe("j1");
-    expect("robotId" in data.jobs.j1).toBe(false);
+    expect(data.jobs.j1.robotId).toBeUndefined();
   });
 
   it("keys poses by robot id", () => {

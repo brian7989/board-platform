@@ -7,7 +7,7 @@ const config: CodegenConfig = {
   documents: "src/**/*.ts",
   ignoreNoDocuments: true,
   generates: {
-    "src/gql/": {
+    "src/generated/": {
       preset: "client",
       presetConfig: { fragmentMasking: false },
       // Enums become plain string unions ("IDLE" | "MOVING" ...), not TypeScript enums.
