@@ -1,12 +1,12 @@
 import { connect, WindowMessenger, type RemoteProxy } from "penpal";
-import { BoardError, type BoardApi, type BoardData } from "../../contract/index.js";
+import { BoardError, genericMessages, type BoardApi, type BoardData } from "../../contract/index.js";
 import { applyPatch, hasSnapshot, setSnapshot } from "./store.js";
 
 let board: Promise<RemoteProxy<BoardApi>> | undefined;
 
 /** The connection to the board. Rejects with UNAVAILABLE if `connectBoard` was never called. */
 export function getBoard(): Promise<RemoteProxy<BoardApi>> {
-  return board ?? Promise.reject(new BoardError("UNAVAILABLE", "The board didn't respond. Try again."));
+  return board ?? Promise.reject(new BoardError("UNAVAILABLE", genericMessages.UNAVAILABLE));
 }
 
 async function loadSnapshot(): Promise<void> {

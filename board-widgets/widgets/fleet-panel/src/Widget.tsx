@@ -7,13 +7,13 @@ export function Widget() {
   const loaded = useBoardData((data) => data.robots) !== undefined;
   if (!loaded) return <p>Loading fleet…</p>;
   return (
-    <div style={{ display: "flex", gap: 24, alignItems: "flex-start" }}>
-      <section style={{ flex: 1 }}>
+    <div className="fleet-panel">
+      <section>
         <h2>Jobs</h2>
         <NewJobForm />
         <JobList />
       </section>
-      <section style={{ flex: 1 }}>
+      <section>
         <h2>Robots</h2>
         <RobotList />
       </section>

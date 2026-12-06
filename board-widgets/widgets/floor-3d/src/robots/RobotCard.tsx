@@ -1,28 +1,8 @@
 import { actions, useBoardAction, useBoardData } from "@your-org/board-sdk/widget";
-import type { RobotStatus } from "@your-org/board-sdk/widget";
 import { useMemo } from "react";
+import { formatPercent } from "../lib/formatPercent";
+import { robotStatusLabels } from "./robotLabels";
 import { useSelection } from "./selection";
-
-const statusLabels: Record<RobotStatus, string> = {
-  idle: "Idle",
-  moving: "Moving",
-  charging: "Charging",
-  paused: "Paused",
-};
-
-const cardStyle = {
-  position: "absolute",
-  top: 8,
-  left: 8,
-  padding: 8,
-  background: "rgba(255, 255, 255, 0.92)",
-  border: "1px solid #d1d5db",
-  borderRadius: 6,
-  fontSize: 13,
-  display: "grid",
-  gap: 4,
-  minWidth: 160,
-} as const;
 
 export function RobotCard() {
   const robots = useBoardData((data) => data.robots);
@@ -40,7 +20,7 @@ export function RobotCard() {
   const error = pause.error ?? resume.error;
 
   return (
-    <section style={cardStyle}>
+    <section className="robot-card">
       <label>
         Robot{" "}
         <select value={robot.id} onChange={(event) => select(event.target.value)}>
@@ -51,13 +31,13 @@ export function RobotCard() {
           ))}
         </select>
       </label>
-      <div>Status: {statusLabels[robot.status]}</div>
-      <div>Battery: {Math.round(robot.battery * 100)}%</div>
+      <div>Status: {robotStatusLabels[robot.status]}</div>
+      <div>Battery: {formatPercent(robot.battery)}</div>
       <div>Job: {robot.jobId ?? "none"}</div>
       <button type="button" disabled={toggle.pending} onClick={() => toggle.run(robot.id)}>
         {paused ? "Resume" : "Pause"}
       </button>
-      {error && <p role="alert" style={{ margin: 0, color: "#b91c1c" }}>{error}</p>}
+      {error && <p role="alert">{error}</p>}
     </section>
   );
 }

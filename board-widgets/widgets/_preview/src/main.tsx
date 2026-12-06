@@ -1,4 +1,5 @@
 // Author preview: your widget in a real sandboxed frame, fed by a board-server fleet.
+import "./styles.css";
 import { StrictMode, useEffect, useState, useSyncExternalStore } from "react";
 import { createRoot } from "react-dom/client";
 import { WidgetFrame } from "@your-org/board-sdk/board";
@@ -55,7 +56,7 @@ function Preview() {
           {speeds.map((s) => <option key={s} value={s}>{s}</option>)}
         </select>
       </label>
-      <div style={{ border: "1px solid #999", marginTop: 12 }}>
+      <div className="preview-frame">
         <ConnectedFrame key={speed} speed={speed} state={state} />
       </div>
     </>

@@ -1,0 +1,5 @@
+body { font-family: system-ui, sans-serif; margin: 24px; }
+main { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+section { min-width: 0; border: 1px solid #bbb; border-radius: 12px; padding: 12px; }
+section header { display: flex; justify-content: space-between; }
+section.wide { grid-column: span 2; }

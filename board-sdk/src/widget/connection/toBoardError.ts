@@ -1,5 +1,5 @@
 import { PenpalError } from "penpal";
-import { BoardError, type BoardErrorCode } from "../../contract/index.js";
+import { BoardError, genericMessages, type BoardErrorCode } from "../../contract/index.js";
 
 const codes: readonly string[] = ["NOT_FOUND", "INVALID", "CONFLICT", "UNAVAILABLE", "FAILED"] satisfies BoardErrorCode[];
 
@@ -12,7 +12,7 @@ function isRefusal(e: unknown): e is { code: BoardErrorCode; message: string } {
 /** A refusal from the board keeps its code and message; a lost connection becomes UNAVAILABLE. */
 export function toBoardError(e: unknown): BoardError {
   if (e instanceof BoardError) return e;
-  if (e instanceof PenpalError) return new BoardError("UNAVAILABLE", "The board didn't respond. Try again.");
+  if (e instanceof PenpalError) return new BoardError("UNAVAILABLE", genericMessages.UNAVAILABLE);
   if (isRefusal(e)) return new BoardError(e.code, e.message);
-  return new BoardError("FAILED", "Action failed.");
+  return new BoardError("FAILED", genericMessages.FAILED);
 }

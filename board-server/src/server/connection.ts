@@ -1,6 +1,6 @@
 import type { WebSocket } from "ws";
 import type { ClientMessage, ServerMessage } from "@your-org/board-sdk/fleet";
-import type { Fleet } from "../fleet/createFleet.js";
+import type { SimFleet } from "../fleet/createSimFleet.js";
 import { changedSlices } from "./changedSlices.js";
 import { handleCall } from "./handleCall.js";
 
@@ -20,7 +20,7 @@ function parseCall(text: string): ClientMessage | undefined {
 }
 
 /** Sends the snapshot, then a patch after each change, and answers calls until the socket closes. */
-export function handleConnection(socket: WebSocket, fleet: Fleet): void {
+export function handleConnection(socket: WebSocket, fleet: SimFleet): void {
   const send = (message: ServerMessage) => {
     if (socket.readyState === socket.OPEN) socket.send(JSON.stringify(message));
   };

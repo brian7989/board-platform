@@ -1,9 +1,9 @@
-import { BoardError, type Actions, type BoardErrorCode } from "@your-org/board-sdk/contract";
+import { BoardError, genericMessages, type Actions, type BoardErrorCode } from "@your-org/board-sdk/contract";
 import { schemas } from "@your-org/board-sdk/schemas";
 import type { ClientMessage, ServerMessage } from "@your-org/board-sdk/fleet";
-import type { Fleet } from "../fleet/createFleet.js";
+import type { SimFleet } from "../fleet/createSimFleet.js";
 
-type Handler = (fleet: Fleet, raw: unknown[]) => Promise<unknown>;
+type Handler = (fleet: SimFleet, raw: unknown[]) => Promise<unknown>;
 
 // One line per action. A missing action fails the type check.
 const handlers: { [D in keyof Actions]: { [A in keyof Actions[D]]: Handler } } = {
@@ -33,14 +33,14 @@ function findHandler(domain: string, action: string): Handler | undefined {
 }
 
 /** Validates the arguments, runs the action, and answers with a result or a safe error. */
-export async function handleCall(fleet: Fleet, call: ClientMessage): Promise<ServerMessage> {
+export async function handleCall(fleet: SimFleet, call: ClientMessage): Promise<ServerMessage> {
   const handler = findHandler(call.domain, call.action);
   if (!handler) return fail(call.callId, "INVALID", "Unknown action.");
   try {
     return { type: "result", callId: call.callId, value: await handler(fleet, call.args) };
   } catch (error) {
     if (error instanceof BoardError) return fail(call.callId, error.code, error.message);
-    if (isValidationError(error)) return fail(call.callId, "INVALID", "Invalid arguments.");
-    return fail(call.callId, "FAILED", "Action failed.");
+    if (isValidationError(error)) return fail(call.callId, "INVALID", genericMessages.INVALID);
+    return fail(call.callId, "FAILED", genericMessages.FAILED);
   }
 }

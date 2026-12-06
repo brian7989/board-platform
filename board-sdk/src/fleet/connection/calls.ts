@@ -1,8 +1,8 @@
-import { BoardError } from "../../contract/index.js";
+import { BoardError, genericMessages } from "../../contract/index.js";
 
 type Pending = { resolve(value: unknown): void; reject(error: BoardError): void; timer: ReturnType<typeof setTimeout> };
 
-export const unavailable = () => new BoardError("UNAVAILABLE", "The board didn't respond. Try again.");
+export const unavailable = () => new BoardError("UNAVAILABLE", genericMessages.UNAVAILABLE);
 
 /** Tracks calls awaiting an answer from the server. Each gives up after 5 seconds. */
 export function createCalls() {

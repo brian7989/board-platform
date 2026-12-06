@@ -4,7 +4,7 @@ import { useRef } from "react";
 import type { Group } from "three";
 import { toScene } from "../lib/coords";
 import { useSelection } from "./selection";
-import { statusColors } from "./statusColors";
+import { robotStatusColors } from "./robotColors";
 
 const EASE_RATE = 8; // higher = snappier
 
@@ -43,7 +43,7 @@ export function Robot({ id }: { id: string }) {
   });
 
   if (!robot || !start.current) return null;
-  const color = statusColors[robot.status];
+  const color = robotStatusColors[robot.status];
 
   return (
     <group

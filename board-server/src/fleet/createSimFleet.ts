@@ -6,9 +6,9 @@ import { createInitialState, type SimState } from "../simulation/state.js";
 import { step } from "../simulation/step.js";
 import { toBoardData } from "../simulation/toBoardData.js";
 
-export type FleetOptions = { seed?: number; demand?: boolean; speed?: number };
+export type SimFleetOptions = { seed?: number; demand?: boolean; speed?: number };
 
-export type Fleet = {
+export type SimFleet = {
   getSnapshot(): BoardData;
   /** The listener runs after every tick and action. Ticks run only while someone is subscribed. */
   subscribe(listener: () => void): () => void;
@@ -19,7 +19,7 @@ export type Fleet = {
 
 const TICK_MS = 100;
 
-export function createFleet(options: FleetOptions = {}): Fleet {
+export function createSimFleet(options: SimFleetOptions = {}): SimFleet {
   const rng = createRng(options.seed ?? Date.now());
   let state: SimState = createInitialState({ demand: options.demand ?? true, now: Date.now() });
   let speed = options.speed ?? 1;

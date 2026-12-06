@@ -13,7 +13,6 @@ export function FloorScene() {
     <Canvas
       fallback={<p>3D view needs WebGL.</p>}
       camera={{ position: [0, reach * 0.9, reach * 0.8], fov: 45 }}
-      style={{ width: "100%", height: "100%" }}
     >
       <color attach="background" args={["#f4f5f7"]} />
       <ambientLight intensity={1.2} />

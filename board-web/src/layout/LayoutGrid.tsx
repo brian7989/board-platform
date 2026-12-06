@@ -8,7 +8,7 @@ export function LayoutGrid() {
   return (
     <main>
       {entries.map((entry) => (
-        <section key={entry.id} aria-label={entry.title} style={entry.wide ? { gridColumn: "span 2" } : undefined}>
+        <section key={entry.id} aria-label={entry.title} className={entry.wide ? "wide" : undefined}>
           <header>
             <strong>{entry.title}</strong>
             <button onClick={() => remove(entry.id)}>Remove</button>

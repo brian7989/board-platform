@@ -3,7 +3,7 @@ import { FloorScene } from "./scene/FloorScene";
 
 export function Widget() {
   return (
-    <div style={{ position: "relative", width: "100%", height: "100%" }}>
+    <div className="floor-widget">
       <FloorScene />
       <RobotCard />
     </div>

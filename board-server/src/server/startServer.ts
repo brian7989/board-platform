@@ -1,5 +1,5 @@
 import { WebSocketServer } from "ws";
-import { createFleet, type Fleet } from "../fleet/createFleet.js";
+import { createSimFleet, type SimFleet } from "../fleet/createSimFleet.js";
 import { handleConnection } from "./connection.js";
 
 /** Reads ?seed=1&demand=off&speed=4. Without a seed the connection joins the shared fleet. */
@@ -16,13 +16,13 @@ function ownFleetOptions(url: string | undefined) {
 }
 
 export function startServer(port: number): Promise<{ port: number; close(): Promise<void> }> {
-  let shared: Fleet | undefined;
+  let shared: SimFleet | undefined;
   const server = new WebSocketServer({ port });
 
   server.on("connection", (socket, request) => {
     const options = ownFleetOptions(request.url);
     // A seeded connection gets its own fleet, so tests stay isolated.
-    const fleet = options ? createFleet(options) : (shared ??= createFleet());
+    const fleet = options ? createSimFleet(options) : (shared ??= createSimFleet());
     handleConnection(socket, fleet);
   });
 

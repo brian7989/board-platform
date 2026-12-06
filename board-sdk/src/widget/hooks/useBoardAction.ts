@@ -1,5 +1,5 @@
 import { useCallback, useState } from "react";
-import { BoardError } from "../../contract/index.js";
+import { BoardError, genericMessages } from "../../contract/index.js";
 
 /** Wraps an action with `pending` and `error` state. `run` resolves to `undefined` if the action fails. */
 export function useBoardAction<A extends unknown[], R>(action: (...args: A) => Promise<R>) {
@@ -13,7 +13,7 @@ export function useBoardAction<A extends unknown[], R>(action: (...args: A) => P
       try {
         return await action(...args);
       } catch (e) {
-        setError(e instanceof BoardError ? e.message : "Action failed.");
+        setError(e instanceof BoardError ? e.message : genericMessages.FAILED);
         return undefined;
       } finally {
         setPending(false);
