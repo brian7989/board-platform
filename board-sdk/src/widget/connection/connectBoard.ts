@@ -1,6 +1,6 @@
 import { connect, WindowMessenger, type RemoteProxy } from "penpal";
-import { BoardError, genericMessages, type BoardApi, type BoardData } from "../../contract/index.js";
-import { applyPatch, hasSnapshot, setSnapshot } from "./store.js";
+import { BoardError, genericMessages, type BoardApi, type BoardPatch } from "../../contract/index.js";
+import { applyBoardPatch, hasSnapshot, setSnapshot } from "./store.js";
 
 let board: Promise<RemoteProxy<BoardApi>> | undefined;
 
@@ -18,9 +18,9 @@ async function loadSnapshot(): Promise<void> {
   }
 }
 
-function update(patch: Partial<BoardData>): void {
+function update(patch: BoardPatch): void {
   // A patch can't be applied to nothing: ask for a fresh snapshot instead of dropping it.
-  if (hasSnapshot()) applyPatch(patch);
+  if (hasSnapshot()) applyBoardPatch(patch);
   else void loadSnapshot();
 }
 

@@ -64,6 +64,12 @@ Date: 2026-12-05. Status: approved in conversation, awaiting spec review.
     `wide`. `WidgetFrame`'s `height` accepts any CSS height (SDK 0.3.1). Widgets fill their frame and
     scroll inside it. `fleet-panel` is split into `jobs-table` and `robots-table`; `fleet-stats`,
     `battery-monitor` and `activity-feed` are added; widgets use Mantine with a shared `theme.ts`.
+12. **Contract 1.0 (2026-12-06).** Patches carry only changed items:
+    `BoardPatch = { floor?, robots?, poses?, jobs?, requestors? }`, each collection a
+    `CollectionPatch = { set?, removed? }`, built and applied with `diffBoardData` / `applyPatch` from
+    the contract. Positions moved out of `Robot` into a `poses` collection keyed by robot id; robot
+    battery is reported in whole percent. board-server keeps item references stable, keeps at most
+    200 finished jobs, and serializes each tick's patch once. From 1.0.0 the contract only grows.
 
 ## Goal
 

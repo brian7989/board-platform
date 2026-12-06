@@ -23,7 +23,15 @@ class FakeSocket {
   }
 }
 
-const data = { floor: { size: 1 }, robots: { r1: 1 }, jobs: {}, requestors: {} } as unknown as BoardData;
+const r1 = { id: "r1", name: "R1", status: "idle", battery: 1 };
+const r2 = { id: "r2", name: "R2", status: "idle", battery: 1 };
+const data = {
+  floor: { size: 1 },
+  robots: { r1, r2 },
+  poses: { r1: { position: { x: 0, y: 0 }, heading: 0 } },
+  jobs: {},
+  requestors: {},
+} as unknown as BoardData;
 const socket = () => FakeSocket.all.at(-1)!;
 
 beforeEach(() => {
@@ -48,16 +56,34 @@ describe("connectFleet", () => {
     expect(listener).toHaveBeenCalledTimes(1);
   });
 
-  it("merges a patch into a new object and keeps unchanged slices", () => {
+  it("applies a per-item patch into a new object and keeps unchanged items and collections", () => {
     const fleet = connectFleet("ws://x");
     socket().receive({ type: "snapshot", data });
     const before = fleet.getSnapshot()!;
-    socket().receive({ type: "patch", patch: { jobs: { j1: { id: "j1" } } } });
+    const r1b = { ...r1, battery: 0.5 };
+    socket().receive({
+      type: "patch",
+      patch: { jobs: { set: { j1: { id: "j1" } } }, robots: { set: { r1: r1b } }, poses: { removed: ["r1"] } },
+    });
     const after = fleet.getSnapshot()!;
     expect(after).not.toBe(before);
     expect(after.floor).toBe(before.floor);
-    expect(after.robots).toBe(before.robots);
+    expect(after.requestors).toBe(before.requestors);
+    expect(after.robots.r1).toEqual(r1b);
+    expect(after.robots.r2).toBe(before.robots.r2);
+    expect(after.poses).toEqual({});
     expect(after.jobs).toHaveProperty("j1");
+  });
+
+  it("ignores an empty patch: same reference, no notification", () => {
+    const fleet = connectFleet("ws://x");
+    socket().receive({ type: "snapshot", data });
+    const before = fleet.getSnapshot();
+    const listener = vi.fn();
+    fleet.subscribe(listener);
+    socket().receive({ type: "patch", patch: {} });
+    expect(fleet.getSnapshot()).toBe(before);
+    expect(listener).not.toHaveBeenCalled();
   });
 
   it("resolves a call with its result", async () => {

@@ -16,6 +16,7 @@ function angleDelta(from: number, to: number) {
 
 export function Robot({ id }: { id: string }) {
   const robot = useBoardData((data) => data.robots[id]);
+  const pose = useBoardData((data) => data.poses[id]);
   const size = useBoardData((data) => data.floor.size);
   const selected = useSelection((state) => state.selectedRobotId === id);
   const select = useSelection((state) => state.select);
@@ -24,12 +25,12 @@ export function Robot({ id }: { id: string }) {
   const target = useRef<{ x: number; z: number; rotation: number }>(null);
   const start = useRef<{ position: [number, number, number]; rotation: [number, number, number] }>(undefined);
 
-  if (robot && size) {
-    const [x, , z] = toScene(robot.pose.position, size);
-    target.current = { x, z, rotation: -robot.pose.heading };
+  if (pose && size) {
+    const [x, , z] = toScene(pose.position, size);
+    target.current = { x, z, rotation: -pose.heading };
     // Initial placement only: useFrame moves and turns it afterwards. Passing a new pose as props on
     // every render would snap the robot instead of easing it.
-    start.current ??= { position: [x, 0, z], rotation: [0, -robot.pose.heading, 0] };
+    start.current ??= { position: [x, 0, z], rotation: [0, -pose.heading, 0] };
   }
 
   useFrame((_, delta) => {

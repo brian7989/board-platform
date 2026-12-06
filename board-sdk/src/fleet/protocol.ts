@@ -1,9 +1,9 @@
 // Messages between connectFleet() and board-server, over one WebSocket.
-import type { BoardData, BoardErrorCode } from "../contract/index.js";
+import type { BoardData, BoardErrorCode, BoardPatch } from "../contract/index.js";
 
 export type ServerMessage =
   | Readonly<{ type: "snapshot"; data: BoardData }>
-  | Readonly<{ type: "patch"; patch: Partial<BoardData> }>
+  | Readonly<{ type: "patch"; patch: BoardPatch }>
   | Readonly<{ type: "result"; callId: number; value: unknown }>
   | Readonly<{ type: "error"; callId: number; code: BoardErrorCode; message: string }>;
 

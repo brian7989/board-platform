@@ -10,6 +10,11 @@ To add an action: add it to `Actions` in `contract/index.ts` and its schema in
 `domains/<domain>/schemas.ts`, then one line each in `domains/<domain>/widget.ts`, `board.ts` and
 `fleet.ts`. The type check fails until all exist.
 
+Patches (`BoardPatch`) carry only the items that changed: each collection is
+`{ set?, removed? }` keyed by id, and unchanged items keep their object reference. Use
+`diffBoardData` and `applyPatch` from `/contract`. Robot poses live in a separate `poses`
+collection (keyed by robot id), so tables that read `robots` don't re-render when robots move.
+
     npm install
     npm run typecheck
     npm run build

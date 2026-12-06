@@ -55,6 +55,20 @@ describe("step", () => {
     expect(driving.robots).not.toBe(moving.robots);
   });
 
+  it("prunes finished jobs through the tick and never active ones", () => {
+    let state = newState();
+    const jobs = { ...state.jobs };
+    for (let i = 0; i < 205; i++) {
+      jobs[`old-${i}`] = { id: `old-${i}`, requestorId: "req-1", from: "wp-1", to: "wp-4", status: "done", createdAt: i };
+    }
+    jobs["live"] = { id: "live", requestorId: "req-1", from: "wp-1", to: "wp-4", status: "delivering", createdAt: -1 };
+    state = step({ ...state, jobs }, 0.1, rng());
+    expect(Object.keys(state.jobs)).toHaveLength(201);
+    expect(state.jobs["live"]).toBeDefined();
+    expect(state.jobs["old-4"]).toBeUndefined();
+    expect(state.jobs["old-5"]).toBeDefined();
+  });
+
   it("shows a new job as assigned for one tick before the robot drives off", () => {
     const { state, id } = createJob(newState(), { requestorId: "req-1", from: "wp-1", to: "wp-4" });
     const first = step(state, 0.1, rng());

@@ -60,7 +60,25 @@ describe("board-server", () => {
     expect(created).toMatchObject({ type: "result", value: expect.stringMatching(/^job-/) });
 
     const patch = await client.next((m) => m.type === "patch" && "jobs" in m.patch);
-    expect(patch.type === "patch" && Object.keys(patch.patch)).toContain("jobs");
+    expect(patch.type === "patch" && Object.keys(patch.patch.jobs?.set ?? {})).toHaveLength(1);
+    expect(patch.type === "patch" && patch.patch.floor).toBeUndefined();
+    expect(patch.type === "patch" && patch.patch.requestors).toBeUndefined();
+    expect(patch.type === "patch" && patch.patch.robots).toBeUndefined();
+    client.socket.close();
+  });
+
+  it("sends patches whose set holds only the items that changed", async () => {
+    const server = await startServer(0);
+    close = server.close;
+    const client = await connect(server.port);
+    const snapshot = await client.next((m) => m.type === "snapshot");
+    await client.call("jobs", "create", { requestorId: "req-1", from: "wp-1", to: "wp-4" });
+    const patch = await client.next((m) => m.type === "patch" && "poses" in m.patch);
+    if (snapshot.type !== "snapshot" || patch.type !== "patch") throw new Error("unexpected messages");
+    const poses = patch.patch.poses!.set!;
+    expect(Object.keys(poses).length).toBeGreaterThan(0);
+    expect(Object.keys(poses).length).toBeLessThan(5);
+    expect(poses).not.toHaveProperty("robot-1");
     client.socket.close();
   });
 

@@ -6,7 +6,7 @@
     "@mantine/core": "^9.9.0",
     "@mantine/hooks": "^9.9.0",
     "@tabler/icons-react": "^3.55.0",
-    "@your-org/board-sdk": "file:../../vendor/your-org-board-sdk-0.3.1.tgz",
+    "@your-org/board-sdk": "file:../../vendor/your-org-board-sdk-1.0.0.tgz",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   }

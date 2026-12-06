@@ -1,4 +1,4 @@
-import { BoardError, type BoardData } from "../../contract/index.js";
+import { applyPatch, BoardError, isEmptyPatch, type BoardData } from "../../contract/index.js";
 import { fleetActions } from "../actions.js";
 import type { ClientMessage, ServerMessage } from "../protocol.js";
 import { createCalls, unavailable, type Call } from "./calls.js";
@@ -28,7 +28,9 @@ export function connectFleet(url: string): Fleet {
 
   function handle(message: ServerMessage) {
     if (message.type === "snapshot") setData(message.data);
-    else if (message.type === "patch") data && setData({ ...data, ...message.patch });
+    else if (message.type === "patch") {
+      if (data && !isEmptyPatch(message.patch)) setData(applyPatch(data, message.patch));
+    }
     else if (message.type === "result") calls.resolve(message.callId, message.value);
     else calls.reject(message.callId, new BoardError(message.code, message.message));
   }

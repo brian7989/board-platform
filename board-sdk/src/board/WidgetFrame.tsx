@@ -1,13 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import type { RemoteProxy } from "penpal";
-import type { Actions, BoardData, WidgetApi } from "../contract/index.js";
+import { diffBoardData, isEmptyPatch, type Actions, type BoardData, type WidgetApi } from "../contract/index.js";
 import { checkedActions } from "./actions.js";
-import { changedSlices } from "./connection/changedSlices.js";
 import { connectWidget } from "./connection/connectWidget.js";
 
 type Props = { src: string; title: string; data: BoardData | undefined; actions: Actions; height: number | string };
 
-/** A sandboxed widget. It starts from `getSnapshot()`; afterwards only changed slices are pushed. */
+/** A sandboxed widget. It starts from `getSnapshot()`; afterwards only changed items are pushed. */
 export function WidgetFrame({ src, title, data, actions, height }: Props) {
   const frame = useRef<HTMLIFrameElement>(null);
   const latest = useRef({ data, actions });
@@ -40,9 +39,9 @@ export function WidgetFrame({ src, title, data, actions, height }: Props) {
 
   useEffect(() => {
     if (!widget || !data) return;
-    const patch = changedSlices(sent.current, data);
+    const patch = diffBoardData(sent.current, data);
     sent.current = data;
-    if (Object.keys(patch).length > 0) widget.update(patch).catch(() => {});
+    if (!isEmptyPatch(patch)) widget.update(patch).catch(() => {});
   }, [widget, data]);
 
   return (
