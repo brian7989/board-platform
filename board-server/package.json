@@ -1,0 +1,21 @@
+{
+  "name": "board-server",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "tsx --conditions=source src/main.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@your-org/board-sdk": "*",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/ws": "^8.5.12",
+    "tsx": "^4.19.0",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

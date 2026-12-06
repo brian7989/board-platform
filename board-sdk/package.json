@@ -1,6 +1,6 @@
 {
   "name": "@your-org/board-sdk",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "type": "module",
   "files": [
     "dist"
@@ -21,10 +21,15 @@
       "types": "./dist/board/index.d.ts",
       "default": "./dist/board/index.js"
     },
-    "./mock": {
-      "source": "./src/mock/index.ts",
-      "types": "./dist/mock/index.d.ts",
-      "default": "./dist/mock/index.js"
+    "./schemas": {
+      "source": "./src/schemas/index.ts",
+      "types": "./dist/schemas/index.d.ts",
+      "default": "./dist/schemas/index.js"
+    },
+    "./fleet": {
+      "source": "./src/fleet/index.ts",
+      "types": "./dist/fleet/index.d.ts",
+      "default": "./dist/fleet/index.js"
     }
   },
   "publishConfig": {

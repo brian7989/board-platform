@@ -1,4 +1,4 @@
-import type { Id } from "./floor.js";
+import type { Id } from "../floor/types.js";
 
 export type RequestorKind = "station" | "operator";
 

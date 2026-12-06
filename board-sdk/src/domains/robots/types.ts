@@ -1,4 +1,4 @@
-import type { Id, Vec2 } from "./floor.js";
+import type { Id, Vec2 } from "../floor/types.js";
 
 export type RobotStatus = "idle" | "moving" | "charging" | "paused";
 

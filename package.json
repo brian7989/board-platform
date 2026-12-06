@@ -1,4 +1,8 @@
 {
   "private": true,
-  "workspaces": ["board-sdk", "board-web"]
+  "workspaces": [
+    "board-sdk",
+    "board-server",
+    "board-web"
+  ]
 }

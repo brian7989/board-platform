@@ -1,13 +1,13 @@
 // Everything the board shares with widgets, and everything widgets may ask for.
 // Widgets are published independently: after 0.3.0, only ADD to these types.
-import type { Floor, Id } from "./floor.js";
-import type { Job, NewJob, Requestor } from "./jobs.js";
-import type { Robot } from "./robots.js";
+import type { Floor, Id } from "../domains/floor/types.js";
+import type { Job, NewJob, Requestor } from "../domains/jobs/types.js";
+import type { Robot } from "../domains/robots/types.js";
 
 export * from "./errors.js";
-export type * from "./floor.js";
-export type * from "./jobs.js";
-export type * from "./robots.js";
+export type * from "../domains/floor/types.js";
+export type * from "../domains/jobs/types.js";
+export type * from "../domains/robots/types.js";
 
 /** The board's data. Each key is a slice, sent to widgets only when it changes. */
 export type BoardData = Readonly<{
