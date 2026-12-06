@@ -1,11 +1,14 @@
 # board-sdk
 
-- `/react`: widget hooks and `mountWidget`
-- `/tile`: `<WidgetTile>` for the board and the widget preview
-- `/contract`: shared types and `BoardError`
+- `/contract`: shared types and `BoardError` (no runtime dependencies)
+- `/widget`: `mountWidget`, `useBoardData`, `useBoardAction`, `actions` (for widgets; no zod)
+- `/board`: `<WidgetFrame>`, the sandboxed iframe for the board and the widget preview
+- `/fleet`: `connectFleet(url)`, the board's WebSocket link to board-server
+- `/schemas`: zod argument schemas for every action (board side and board-server)
 
-To add an action: add it to `Actions` in `contract.ts` and its argument schema in `host.ts`.
-The type check fails until both exist. Widgets call it with `useBoardAction`.
+To add an action: add it to `Actions` in `contract/index.ts` and its schema in
+`domains/<domain>/schemas.ts`, then one line each in `domains/<domain>/widget.ts`, `board.ts` and
+`fleet.ts`. The type check fails until all exist.
 
     npm install
     npm run typecheck
