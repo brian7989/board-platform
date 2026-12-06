@@ -21,32 +21,34 @@ export function NewJobForm() {
   const chosenTo = to ?? stations[1]?.id ?? "";
 
   return (
-    <form
-      onSubmit={(e) => {
-        e.preventDefault();
-        create.run({ requestorId: chosenRequestor, from: chosenFrom, to: chosenTo });
-      }}
-    >
+    // Not a <form>: widget frames are sandboxed without allow-forms, so submitting is blocked.
+    <div role="group" aria-label="New job">
       <label>
         Requestor{" "}
-        <select value={chosenRequestor} onChange={(e) => setRequestorId(e.target.value)}>
+        <select aria-label="Requestor" value={chosenRequestor} onChange={(e) => setRequestorId(e.target.value)}>
           {requestorList.map((r) => <option key={r.id} value={r.id}>{r.name}</option>)}
         </select>
       </label>{" "}
       <label>
         From{" "}
-        <select value={chosenFrom} onChange={(e) => setFrom(e.target.value)}>
+        <select aria-label="From" value={chosenFrom} onChange={(e) => setFrom(e.target.value)}>
           {stations.map((w) => <option key={w.id} value={w.id}>{w.name}</option>)}
         </select>
       </label>{" "}
       <label>
         To{" "}
-        <select value={chosenTo} onChange={(e) => setTo(e.target.value)}>
+        <select aria-label="To" value={chosenTo} onChange={(e) => setTo(e.target.value)}>
           {stations.map((w) => <option key={w.id} value={w.id}>{w.name}</option>)}
         </select>
       </label>{" "}
-      <button type="submit" disabled={create.pending}>Create job</button>
+      <button
+        type="button"
+        disabled={create.pending}
+        onClick={() => create.run({ requestorId: chosenRequestor, from: chosenFrom, to: chosenTo })}
+      >
+        Create job
+      </button>
       {create.error && <p role="alert">{create.error}</p>}
-    </form>
+    </div>
   );
 }

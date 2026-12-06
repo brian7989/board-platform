@@ -14,8 +14,8 @@ test("a created job reaches Done", async ({ page }) => {
   await page.goto(`${url}&speed=8`);
   const form = panel(page);
   await expect(form.getByRole("button", { name: "Create job" })).toBeVisible();
-  await form.getByLabel("From").selectOption({ index: 0 });
-  await form.getByLabel("To").selectOption({ index: 1 });
+  await form.getByLabel("From", { exact: true }).selectOption({ index: 0 });
+  await form.getByLabel("To", { exact: true }).selectOption({ index: 1 });
   await form.getByRole("button", { name: "Create job" }).click();
   const jobs = form.getByRole("list", { name: "Jobs" }).getByRole("listitem");
   await expect(jobs).toHaveCount(1);
@@ -26,8 +26,8 @@ test("the same From and To is refused", async ({ page }) => {
   await page.goto(url);
   const form = panel(page);
   await expect(form.getByRole("button", { name: "Create job" })).toBeVisible();
-  await form.getByLabel("From").selectOption({ index: 0 });
-  await form.getByLabel("To").selectOption({ index: 0 });
+  await form.getByLabel("From", { exact: true }).selectOption({ index: 0 });
+  await form.getByLabel("To", { exact: true }).selectOption({ index: 0 });
   await form.getByRole("button", { name: "Create job" }).click();
   await expect(form.getByRole("alert")).toBeVisible();
 });
